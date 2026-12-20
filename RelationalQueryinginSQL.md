@@ -1,16 +1,22 @@
 # Relational Querying in SQL
 
+[Back to portfolio home](README.md)
+
 ## Project Files
 
 | File | Description |
 |---|---|
-| [VideoGameSales_FreeSQL.sql](VideoGameSales_FreeSQL.sql) | Commented SQL script: table creation, data import and all queries |
-| [Dataset](VideoGameSales.xlsx) | Original data file |
+| [VideoGameSales_FreeSQL.sql](VideoGameSales_FreeSQL.sql) | Commented SQL script that creates the three tables, keys and relationships |
+| [VideoGameSales_Queries.sql](VideoGameSales_Queries.sql) | The analysis queries shown below |
+| [VideoGameSales.xlsx](VideoGameSales.xlsx) | Workbook holding the raw data, cleaned data and the three tables |
+| [game_sales.ddl](game_sales.ddl) | Original export from SQL Developer Data Modeler |
+| [Relational Data Model.png](Relational%20Data%20Model.png) | Diagram of the tables and relationships |
+| [Script Import - Successful Table Creation.png](Script%20Import%20-%20Successful%20Table%20Creation.png) | Proof that the tables were created |
 
 ### Creating the tables
 
 ```sql
-- Video Game Sales: tables for Oracle FreeSQL
+-- Video Game Sales: tables for Oracle FreeSQL
 -- Adjusted from the SQL Developer Data Modeler 24.3.1 export.
 -- Run this first, then load PUBLISHERS, GAMES, REGIONAL_SALES in that order.
 
@@ -82,4 +88,146 @@ ALTER TABLE REGIONAL_SALES
 
 ```
 
+## Analysis queries
 
+All sales figures are in millions of units.
+
+### Query 1: Sales by genre and region
+
+Answers [research question 1](ProblemDefinitionAndDataDictionary.md#research-questions).
+
+```sql
+SELECT g.Genre,
+       SUM(s.NA_Sales) AS north_america,
+       SUM(s.EU_Sales) AS europe,
+       SUM(s.JP_Sales) AS japan,
+       SUM(s.Other_Sales) AS other_regions
+FROM GAMES g
+JOIN REGIONAL_SALES s ON s.GAMES_Game_ID = g.Game_ID
+GROUP BY g.Genre
+ORDER BY north_america DESC;
+```
+
+| Genre | North America | Europe | Japan | Other regions |
+|---|---|---|---|---|
+| Action | 879.01 | 519.13 | 161.44 | 184.60 |
+| Sports | 684.43 | 376.79 | 135.54 | 134.51 |
+| Shooter | 592.24 | 317.34 | 38.76 | 104.11 |
+| Platform | 445.50 | 200.35 | 130.83 | 51.09 |
+| Misc | 407.27 | 212.74 | 108.11 | 74.39 |
+| Racing | 359.35 | 236.51 | 56.71 | 76.10 |
+| Role-Playing | 330.81 | 188.71 | 355.46 | 59.63 |
+| Fighting | 223.36 | 100.33 | 87.48 | 36.36 |
+| Simulation | 182.19 | 113.52 | 63.80 | 30.75 |
+| Puzzle | 122.87 | 50.01 | 57.31 | 12.38 |
+| Adventure | 105.26 | 63.54 | 52.30 | 16.49 |
+| Strategy | 68.55 | 45.17 | 49.66 | 10.85 |
+
+Action leads in North America, Europe and other regions. Japan is different: Role-Playing is its top genre, at more than twice the sales of Action there.
+
+### Query 2: Sales by platform and region
+
+Answers [research question 1](ProblemDefinitionAndDataDictionary.md#research-questions).
+
+```sql
+SELECT g.Platform,
+       SUM(s.NA_Sales) AS north_america,
+       SUM(s.EU_Sales) AS europe,
+       SUM(s.JP_Sales) AS japan,
+       SUM(s.Other_Sales) AS other_regions
+FROM GAMES g
+JOIN REGIONAL_SALES s ON s.GAMES_Game_ID = g.Game_ID
+GROUP BY g.Platform
+ORDER BY north_america DESC;
+```
+
+Top 10 platforms by North American sales:
+
+| Platform | North America | Europe | Japan | Other regions |
+|---|---|---|---|---|
+| X360 | 602.47 | 270.76 | 12.43 | 85.76 |
+| PS2 | 583.84 | 339.29 | 139.20 | 193.44 |
+| Wii | 496.90 | 262.21 | 69.33 | 79.07 |
+| PS3 | 393.49 | 330.29 | 80.19 | 135.68 |
+| DS | 382.67 | 188.89 | 175.57 | 59.28 |
+| PS | 336.52 | 213.61 | 139.82 | 40.91 |
+| GBA | 187.54 | 75.25 | 47.33 | 7.73 |
+| XB | 186.69 | 60.95 | 1.38 | 8.72 |
+| N64 | 139.02 | 41.06 | 34.22 | 4.38 |
+| GC | 133.46 | 38.71 | 21.58 | 5.18 |
+
+Xbox 360 leads in North America, while PS2 leads in Europe and other regions. In Japan the DS is first, and the Xbox 360 sold very little.
+
+### Query 3: Average sales by critic rating band
+
+Answers [research question 2](ProblemDefinitionAndDataDictionary.md#research-questions).
+
+```sql
+SELECT g.Critic_Rating_Band,
+       COUNT(*) AS number_of_games,
+       ROUND(AVG(s.Global_Sales), 2) AS average_sales
+FROM GAMES g
+JOIN REGIONAL_SALES s ON s.GAMES_Game_ID = g.Game_ID
+WHERE g.Critic_Score > 0
+GROUP BY g.Critic_Rating_Band
+ORDER BY average_sales DESC;
+```
+
+| Critic rating band | Number of games | Average sales |
+|---|---|---|
+| Excellent | 1,774 | 1.53 |
+| Good | 4,293 | 0.54 |
+| Poor | 1,995 | 0.27 |
+| Extremely Poor | 74 | 0.21 |
+
+Average sales rise with each rating band, and Excellent games average almost three times the sales of Good games. This is an association, not proof that scores cause sales. Games without a critic score are excluded.
+
+### Query 4: Top 10 publishers by region
+
+Answers [research question 3](ProblemDefinitionAndDataDictionary.md#research-questions).
+
+```sql
+SELECT p.Publisher,
+       SUM(s.Global_Sales) AS total_sales,
+       SUM(s.NA_Sales) AS north_america,
+       SUM(s.EU_Sales) AS europe,
+       SUM(s.JP_Sales) AS japan,
+       SUM(s.Other_Sales) AS other_regions
+FROM PUBLISHERS p
+JOIN REGIONAL_SALES s ON s.PUBLISHERS_Pub_ID = p.Pub_ID
+GROUP BY p.Publisher
+ORDER BY total_sales DESC
+FETCH FIRST 10 ROWS ONLY;
+```
+
+| Publisher | Total | North America | Europe | Japan | Other regions |
+|---|---|---|---|---|---|
+| Nintendo | 1,788.81 | 816.97 | 419.01 | 458.15 | 94.68 |
+| Electronic Arts | 1,116.96 | 599.50 | 373.91 | 14.35 | 128.96 |
+| Activision | 731.16 | 432.59 | 215.90 | 6.71 | 75.81 |
+| Sony Computer Entertainment | 606.48 | 266.17 | 186.56 | 74.15 | 79.67 |
+| Ubisoft | 471.61 | 252.74 | 161.99 | 7.52 | 49.18 |
+| Take-Two Interactive | 403.82 | 222.94 | 119.25 | 5.93 | 55.72 |
+| THQ | 338.44 | 207.72 | 93.78 | 5.01 | 31.89 |
+| Konami Digital Entertainment | 282.39 | 91.90 | 68.98 | 91.40 | 29.93 |
+| Sega | 270.35 | 108.61 | 80.66 | 57.06 | 23.81 |
+| Namco Bandai Games | 254.62 | 69.90 | 42.16 | 127.85 | 14.60 |
+
+Nintendo leads overall and is far ahead in Japan. Electronic Arts is second overall and leads in other regions, but sells little in Japan.
+
+### Query 5: Sales by year of release
+
+Answers [research question 4](ProblemDefinitionAndDataDictionary.md#research-questions).
+
+```sql
+SELECT g.Year_of_Release,
+       COUNT(*) AS number_of_games,
+       SUM(s.Global_Sales) AS total_sales
+FROM GAMES g
+JOIN REGIONAL_SALES s ON s.GAMES_Game_ID = g.Game_ID
+WHERE g.Year_of_Release <> 'N/A'
+GROUP BY g.Year_of_Release
+ORDER BY g.Year_of_Release;
+```
+
+Returns the number of games and total global sales for each release year, leaving out games with no recorded year.
