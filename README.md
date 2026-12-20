@@ -12,6 +12,7 @@ An end-to-end analysis of what sells in video games, where it sells and whether 
 | **Part B: Data Cleaning, Transformation and Statistics in Excel** | Cleaning log, calculated columns, descriptive statistics, outlier and charts | [Read Part B](DataCleaningAndStatistics.md) · [Workbook](VideoGameSales.xlsx) |
 | **Relational Querying in SQL** | Data model, table creation and analysis queries | [Read SQL section](RelationalQueryinginSQL.md) · [Table script](VideoGameSales_FreeSQL.sql) · [Queries](VideoGameSales_Queries.sql) |
 | **Part D: Interactive Dashboard and Executive Summary** | Tableau Public dashboard with four chart types and four filters, top findings and recommendations | [Read Part D](InteractiveDashboard.md) · [Live dashboard](https://public.tableau.com/app/profile/omaro.taylor/viz/VideoGameSalesAnalysisDashboard_17977988062510/VideoGameSalesDashboard) |
+| **Part E: Data Ethics and Bias Audit** | Critical reflection on sampling bias and collection limitations | [Read Part E](DataEthicsAndBiasAudit.md) |
 
 ## Research questions
 
