@@ -11,6 +11,7 @@ An end-to-end analysis of what sells in video games, where it sells and whether 
 | **Part A: Problem Definition and Data Dictionary** | Research questions, data source, collection method, data types, keys and data quality | [Read Part A](ProblemDefinitionAndDataDictionary.md) |
 | **Part B: Data Cleaning, Transformation and Statistics in Excel** | Cleaning log, calculated columns, descriptive statistics, outlier and charts | [Read Part B](DataCleaningAndStatistics.md) · [Workbook](VideoGameSales.xlsx) |
 | **Relational Querying in SQL** | Data model, table creation and analysis queries | [Read SQL section](RelationalQueryinginSQL.md) · [Table script](VideoGameSales_FreeSQL.sql) · [Queries](VideoGameSales_Queries.sql) |
+| **Part D: Interactive Dashboard and Executive Summary** | Tableau Public dashboard with four chart types and four filters, top findings and recommendations | [Read Part D](InteractiveDashboard.md) · [Live dashboard](https://public.tableau.com/app/profile/omaro.taylor/viz/VideoGameSalesAnalysisDashboard_17977988062510/VideoGameSalesDashboard) |
 
 ## Research questions
 
@@ -18,6 +19,10 @@ An end-to-end analysis of what sells in video games, where it sells and whether 
 2. Do higher critic or user scores go with higher sales?
 3. Which publishers have the highest total sales, and in which regions are they strongest?
 4. How do sales vary by year of release and age rating?
+
+## Dashboard
+
+[![Video game sales dashboard](VideoGameSales_Dashboard.png)](https://public.tableau.com/app/profile/omaro.taylor/viz/VideoGameSalesAnalysisDashboard_17977988062510/VideoGameSalesDashboard)
 
 ## Key findings so far
 
@@ -32,4 +37,4 @@ An end-to-end analysis of what sells in video games, where it sells and whether 
 
 ## Tools
 
-Excel with Power Query, Oracle SQL Developer Data Modeler, and Oracle FreeSQL.
+Excel with Power Query, Oracle SQL Developer Data Modeler, Oracle FreeSQL, and Tableau Public.
