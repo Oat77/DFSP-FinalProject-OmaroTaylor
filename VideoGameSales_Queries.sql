@@ -1,5 +1,4 @@
--- Video Game Sales: analysis queries for Oracle FreeSQL
--- Run VideoGameSales_FreeSQL.sql and load the three tables first.
+-- Video Game Sales: analysis queries
 -- Sales are in millions of units.
 
 -- Query 1: Sales by genre and region (research question 1)
