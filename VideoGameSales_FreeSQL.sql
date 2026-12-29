@@ -1,4 +1,4 @@
--- Video Game Sales: tables for Oracle FreeSQL
+-- Video Game Sales: tables
 
 CREATE TABLE PUBLISHERS
     (
