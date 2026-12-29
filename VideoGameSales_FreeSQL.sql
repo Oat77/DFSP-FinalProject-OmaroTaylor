@@ -1,12 +1,4 @@
 -- Video Game Sales: tables for Oracle FreeSQL
--- Adjusted from the SQL Developer Data Modeler 24.3.1 export.
--- Run this first, then load PUBLISHERS, GAMES, REGIONAL_SALES in that order.
-
--- If an earlier attempt already created the tables, run these three lines first.
--- They delete the tables and everything in them.
--- DROP TABLE REGIONAL_SALES;
--- DROP TABLE GAMES;
--- DROP TABLE PUBLISHERS;
 
 CREATE TABLE PUBLISHERS
     (
